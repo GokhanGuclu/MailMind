@@ -47,7 +47,7 @@ describe('AiProposalsService', () => {
       for (const t of [task, calendarEvent, reminder]) {
         expect(t.findMany).toHaveBeenCalledWith(
           expect.objectContaining({
-            where: { userId: 'u1', status: 'PROPOSED' },
+            where: { userId: 'u1', status: 'PROPOSED', aiAnalysisId: { not: null } },
           }),
         );
       }

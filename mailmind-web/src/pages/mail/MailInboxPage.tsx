@@ -22,9 +22,7 @@ import { useUIContext } from '../../shared/context/ui-context';
 import { useAuth } from '../../shared/context/auth-context';
 import { messagesApi, type ApiMessage } from '../../shared/api/messages';
 import { useProposalsByMessage } from '../../shared/hooks/useProposalsByMessage';
-import { InboxAttachmentChips } from './InboxAttachmentChips';
 import { mailDashboardContent } from './page.mock-data';
-import { formatMailPageRange } from './format-mail-page-range';
 import { MailMessageReader } from './MailMessageReader';
 import type { MailReaderModel } from './mail-reader-model';
 import { CategoryBadge, normalizeCategory } from './category-badge';
@@ -116,7 +114,7 @@ export function MailInboxPage() {
   const [messages, setMessages] = useState<ApiMessage[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [cursors, setCursors] = useState<string[]>([]);  // cursor stack for paging
+  const [, setCursors] = useState<string[]>([]);  // cursor stack for paging
   const [hasMore, setHasMore] = useState(false);
   const [pageIndex, setPageIndex] = useState(0);
 

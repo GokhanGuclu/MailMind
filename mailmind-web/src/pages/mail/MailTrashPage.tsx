@@ -89,7 +89,7 @@ export function MailTrashPage() {
   const [messages, setMessages] = useState<ApiMessage[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [cursors, setCursors] = useState<string[]>([]);
+  const [, setCursors] = useState<string[]>([]);
   const [hasMore, setHasMore] = useState(false);
   const [pageIndex, setPageIndex] = useState(0);
 
